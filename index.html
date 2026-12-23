@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wonderPrint.Studio — Digital Planners, Printables &amp; Templates</title>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e7e5e4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 28px;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.03rem;
+    }
+
+    section {
+      margin-bottom: 42px;
+      scroll-margin-top: 76px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .meta {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .meta li {
+      padding: 4px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .panel ol {
+      padding-left: 20px;
+      margin: 12px 0 0;
+    }
+
+    .panel li {
+      margin-bottom: 10px;
+    }
+
+    .panel strong {
+      color: var(--text);
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+      margin: 0 8px;
+    }
+
+    a.email {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a.email:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">wonderPrint.Studio</a>
+      <nav aria-label="Main navigation">
+        <a href="#pricing">Pricing</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#refund">Refund</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <span class="badge">Digital Downloads &bull; Pre-Order Catalog</span>
+      <h1>wonderPrint.Studio</h1>
+      <p>
+        Original digital planners, printable coloring books, spreadsheet trackers, and high-resolution wall art
+        created for personal organization and small online businesses. All products are delivered electronically;
+        no physical items are shipped.
+      </p>
+    </section>
+
+    <section id="pricing">
+      <h2>Catalog &amp; Pricing</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>2027 Hyperlinked Digital Planner</h3>
+            <p>
+              Daily, weekly, and monthly planner with clickable navigation tabs, habit trackers, and matching
+              digital stickers for tablet note-taking apps such as GoodNotes.
+            </p>
+            <ul class="meta">
+              <li><strong>Format:</strong> PDF + PNG stickers</li>
+              <li><strong>License:</strong> Standard personal use</li>
+              <li><strong>Release:</strong> Scheduled January 31, 2027</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <span class="price">$12</span>
+            <span class="status">Pre-Order</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Printable Fantasy Animal Coloring Book</h3>
+            <p>
+              Black-and-white line-art illustration set sized for clean home printing on both A4 and US Letter
+              paper.
+            </p>
+            <ul class="meta">
+              <li><strong>Format:</strong> PDF (30 pages, A4 &amp; US Letter)</li>
+              <li><strong>License:</strong> Standard personal use</li>
+              <li><strong>Release:</strong> Scheduled January 31, 2027</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <span class="price">$6</span>
+            <span class="status">Pre-Order</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Small Business Budget &amp; Tracker Templates</h3>
+            <p>
+              Ready-to-use income, expense, cash-flow, and monthly goal tracking spreadsheets built for solo
+              creators and small shops.
+            </p>
+            <ul class="meta">
+              <li><strong>Format:</strong> Google Sheets &amp; XLSX</li>
+              <li><strong>License:</strong> Single-business use</li>
+              <li><strong>Release:</strong> Scheduled January 31, 2027</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <span class="price">$19</span>
+            <span class="status">Pre-Order</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Printable Wall Art Trio</h3>
+            <p>
+              Coordinated set of three minimalist printable posters prepared at print-ready resolution for home
+              or studio framing.
+            </p>
+            <ul class="meta">
+              <li><strong>Format:</strong> PDF + PNG (300 DPI)</li>
+              <li><strong>License:</strong> Standard personal use</li>
+              <li><strong>Release:</strong> Scheduled January 31, 2027</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <span class="price">$9</span>
+            <span class="status">Pre-Order</span>
+          </div>
+        </article>
+      </div>
+      <p class="note">
+        All listed prices are one-time USD payments. Checkout, billing, and applicable taxes or VAT are processed
+        securely by Dodo Payments acting as Merchant of Record.
+      </p>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of Service</h2>
+      <div class="panel">
+        <p><strong>Effective Date:</strong> December 23, 2026</p>
+        <p>
+          By purchasing or pre-ordering a digital product from <strong>wonderPrint.Studio</strong>, operated by
+          <strong>IZATULLO MAHMUDOV</strong>, you agree to these terms.
+        </p>
+        <ol>
+          <li>
+            <strong>Digital Products and Pre-Orders:</strong> All items offered on this website are downloadable
+            digital files. No physical merchandise is shipped. Pre-ordered items are delivered via email on or
+            before the scheduled release date shown on the catalog card.
+          </li>
+          <li>
+            <strong>License:</strong> Each purchase grants a non-exclusive, non-transferable license for personal
+            or single-business use as noted on the item card. You may not resell, redistribute, sublicense, or
+            upload the source files for public sharing.
+          </li>
+          <li>
+            <strong>Payments and Taxes:</strong> Order checkout, invoicing, and applicable sales taxes or VAT are
+            handled by Dodo Payments as Merchant of Record.
+          </li>
+          <li>
+            <strong>Updates:</strong> Files and terms may be updated over time. Changes apply going forward and do
+            not remove access to items you have already purchased.
+          </li>
+          <li>
+            <strong>Questions:</strong> Inquiries regarding these terms can be sent to
+            <a class="email" href="mailto:izzatjonmahmudzoda@gmail.com">izzatjonmahmudzoda@gmail.com</a>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <div class="panel">
+        <p><strong>Effective Date:</strong> December 23, 2026</p>
+        <p>
+          <strong>wonderPrint.Studio</strong> collects only the minimum information required to fulfill digital
+          orders and respond to customer inquiries.
+        </p>
+        <ol>
+          <li>
+            <strong>Information Collected:</strong> When you place an order, Dodo Payments collects billing details,
+            your email address, and transaction records. If you email support directly, we receive your email
+            address and message content.
+          </li>
+          <li>
+            <strong>How Information Is Used:</strong> Your email address is used solely to deliver download links,
+            pre-order release notifications, file updates, and support replies. Customer details are never sold or
+            rented.
+          </li>
+          <li>
+            <strong>Payment Security:</strong> Payment card details are processed directly by Dodo Payments under
+            its own privacy and security policies. wonderPrint.Studio does not store full payment card numbers.
+          </li>
+          <li>
+            <strong>Data Requests:</strong> You may request access to, correction of, or deletion of your contact
+            records at any time by writing to
+            <a class="email" href="mailto:izzatjonmahmudzoda@gmail.com">izzatjonmahmudzoda@gmail.com</a>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="refund">
+      <h2>Refund and Cancellation Policy</h2>
+      <div class="panel">
+        <p><strong>Effective Date:</strong> December 23, 2026</p>
+        <ol>
+          <li>
+            <strong>Pre-Order Cancellations:</strong> You may cancel any pre-order for a full refund at any time
+            before the digital files are delivered by emailing
+            <a class="email" href="mailto:izzatjonmahmudzoda@gmail.com">izzatjonmahmudzoda@gmail.com</a> with your
+            order ID.
+          </li>
+          <li>
+            <strong>Delivered Digital Products:</strong> Because digital files cannot be returned once downloaded,
+            completed sales are generally final after delivery. If a file is corrupted, missing listed pages or
+            components, or purchased twice by mistake, contact us within 14 days of delivery for a replacement
+            file or a full refund.
+          </li>
+          <li>
+            <strong>Refund Processing:</strong> Approved refunds are issued back to the original payment method
+            through Dodo Payments. Posting times depend on your card issuer or bank.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="panel">
+        <p>
+          <strong>Store:</strong> wonderPrint.Studio<br>
+          <strong>Operated by:</strong> IZATULLO MAHMUDOV<br>
+          <strong>Support Email:</strong>
+          <a class="email" href="mailto:izzatjonmahmudzoda@gmail.com">izzatjonmahmudzoda@gmail.com</a><br>
+          <strong>Response Time:</strong> Within 2 business days
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 wonderPrint.Studio &mdash; Operated by IZATULLO MAHMUDOV.
+    <a href="#terms">Terms</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#refund">Refund Policy</a>
+    <a href="#contact">Contact</a>
+  </footer>
+</body>
+</html>
